@@ -1,0 +1,53 @@
+
+.legal-page {
+    color: #26384a;
+}
+
+.legal-container {
+    width: min(100% - 40px, 1000px);
+    margin: 0 auto;
+}
+
+.legal-hero {
+    background: #edf4fa;
+    padding: 75px 0;
+}
+
+.legal-hero h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    margin: 15px 0;
+}
+
+.legal-hero p {
+    max-width: 650px;
+    line-height: 1.7;
+}
+
+.legal-content {
+    padding: 65px 0;
+}
+
+.legal-section {
+    margin-bottom: 45px;
+}
+
+.legal-section h2 {
+    font-size: 22px;
+    margin-bottom: 18px;
+    color: #245b91;
+}
+
+.legal-section p,
+.legal-section li {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.legal-section ul {
+    padding-left: 22px;
+}
+
+.legal-section a {
+    color: #245b91;
+    text-decoration: underline;
+}

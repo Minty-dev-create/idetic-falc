@@ -1,0 +1,50 @@
+
+{# Chatbot FAQ#}
+
+{% set idfContactUrl = '/contact' %}
+
+<div class="idf-chatbot" id="idf-chatbot" data-contact-url="{{ idfContactUrl }}">
+
+  {# Bouton flottant #}
+  
+  <button class="idf-chatbot__launcher" type="button"
+          aria-label="Ouvrir l'assistant Idetic FALC"
+          aria-haspopup="dialog" aria-expanded="false" aria-controls="idf-chatbot-panel">
+    <svg class="idf-chatbot__icon-open" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.2 3.6a.6.6 0 0 1-1-.46V16H6.5A2.5 2.5 0 0 1 4 13.5v-8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </svg>
+    <svg class="idf-chatbot__icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+      <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  {# Fenêtre de discussion #}
+  <section class="idf-chatbot__panel" id="idf-chatbot-panel" role="dialog"
+           aria-labelledby="idf-chatbot-title" hidden>
+
+    <header class="idf-chatbot__header">
+      <div class="idf-chatbot__avatar" aria-hidden="true">IF</div>
+      <div class="idf-chatbot__heading">
+        <h2 class="idf-chatbot__title" id="idf-chatbot-title">Assistant Idetic FALC</h2>
+        <p class="idf-chatbot__subtitle">Réponses aux questions fréquentes</p>
+      </div>
+      <button class="idf-chatbot__iconbtn" type="button" data-idf="home" aria-label="Revenir au menu principal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1v-7.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button class="idf-chatbot__iconbtn" type="button" data-idf="close" aria-label="Fermer la fenêtre de discussion">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </header>
+
+    {# Zone de conversation  #}
+    <div class="idf-chatbot__log" role="log" aria-live="polite" aria-relevant="additions" tabindex="-1"></div>
+
+    <footer class="idf-chatbot__footer">
+      <a class="idf-chatbot__contact" href="{{ idfContactUrl }}">Accéder au formulaire de contact</a>
+    </footer>
+  </section>
+</div>

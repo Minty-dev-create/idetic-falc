@@ -1,0 +1,325 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil — Idetic FALC{% endblock %}
+
+{% block body %}
+
+  {# Header  #}
+<header class="site-header">
+    <div class="header-container">
+        <a href="{{ path('app_home') }}" class="logo" aria-label="Idetic FALC — Accueil">
+            <span class="logo-text">Idetic <strong>FALC</strong></span>
+        </a>
+
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="{{ path('app_home') }}">Accueil</a>
+           <a href="{{ path('app_ia') }}">Qu'est ce que le falc ?</a>
+            <a href="{{ path('app_services') }}">Nos services</a>
+            <a href="{{ path('app_ressources') }}">Ressources</a>
+            <a href="{{ path('app_contact') }}" class="nav-contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+  {# Présentation #}
+<section class="hero" id="accueil">
+
+    <div class="hero-content">
+
+      
+
+        <h1>
+            Notre mission : rendre la lecture
+            <span>à la portée de tous</span>
+        </h1>
+
+        <p class="hero-description">
+            Idetic FALC accompagne les organisations dans la création
+            et l'adaptation de contenus accessibles à tous. <br> <br>
+          
+        </p>
+
+        <div class="hero-actions">
+            <a href="{{ path('app_services') }}" class="btn btn-primary">
+                Découvrir nos services
+            </a>
+
+            <a href="{{ path('app_falc') }}" class="btn btn-secondary">
+                Comprendre le FALC
+            </a>
+        </div>
+
+    </div>
+
+    <div class="hero-illustration">
+        <img
+            src="{{ asset('img/livre-falc.png') }}"
+            alt="Un livre ouvert avec des lettres qui s'envolent"
+        >
+    </div>
+
+</section>
+
+ 
+
+  {# Statistiques #}
+
+
+    <section class="statistics-section">
+
+        <div class="section-heading">
+            <span class="section-eyebrow">Les enjeux de l'accessibilité</span>
+            <h2>Comprendre l'information n'est pas toujours simple</h2>
+    
+      
+        </div>
+
+        <div class="statistics-grid">
+
+            <article class="statistic-card">
+                <span class="statistic-number">28 % </span>
+                <h3> souffrant d'un handicap</h3>
+                <p>
+                Soit  14,5 millions de personnes en France
+                </p>
+                <span class="statistic-source">INSEE — données 2022</span>
+            </article>
+
+            <article class="statistic-card">
+                <span class="statistic-number">4 %</span>
+                <h3>De personnes en situation d'illettrisme</h3>
+                <p>
+                   Soit 1,4 à 1,5 million d'adultes en France
+                </p>
+                <span class="statistic-source">INSEE / ANLCI — données 2022</span>
+            </article>
+
+            <article class="statistic-card">
+                <span class="statistic-number">10,5 %</span>
+                <h3>des 18-64 ans </h3>
+                <p>
+                Soit 3,7 millions d'adultes 
+                </p>
+                <span class="statistic-source">Enquête française — données 2020-2021</span>
+            </article>
+
+        </div>
+
+   
+    </section>
+
+      {# Avant/après 
+       #}
+    <section class="demonstration-detail-section">
+
+        <div class="section-heading">
+            <span class="section-eyebrow">La compréhension en pratique</span>
+            <h2>Qu'est ce que le falc ?</h2>
+            <p>
+                C'est une formulation plus directe qui facilite
+                le language  sous forme de texte ou d'illustration, à destination des personnes en difficulté. 
+            </p>
+        </div>
+
+        <div class="demonstrations-grid">
+
+            <article class="demo-card">
+                <span class="demo-label">TEXTE INITIAL</span>
+                <h3>Une formulation complexe</h3>
+                <p>
+           Dans le respect des conditions particulières de prise en charge et d'accompagnement,
+            prévues par la loi, nul ne peut faire l'objet d'une discrimination à raison de son origine, 
+            notamment ethnique ou sociale, de son apparence physique, de ses caractéristiques génétiques,
+             de son orientation sexuelle, de son handicap, de son âge.
+
+</p>
+            </article>
+
+            <article class="demo-card demo-card-accessible">
+                <span class="demo-label">PROPOSITION SIMPLIFIÉE</span>
+                <h3>Une formulation plus directe</h3>
+                <p>Nous avons le droit d'être accueilli dans un établissement
+<br> <br>
+Sans faire de différence
+
+</p>
+            </article>
+
+        </div>
+
+
+    </section>
+
+
+  
+  {# Services  #}
+
+<section class="services-overview" id="services">
+
+    <div class="hero-services">
+
+        <article class="service-card service-card-one">
+            <div class="service-icon icon-purple" aria-hidden="true">
+                <span>✎</span>
+            </div>
+            <h3>Formation FALC</h3>
+            <p>Apprendre à rendre ses contenus plus faciles à lire et à comprendre.</p>
+            <a href="{{ path('app_services') }}">En savoir plus <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="service-card service-card-two">
+            <div class="service-icon icon-blue" aria-hidden="true">
+                <span>≡</span>
+            </div>
+            <h3>Transcription</h3>
+            <p>Transformer des contenus pour les rendre plus accessibles.</p>
+            <a href="{{ path('app_services') }}">En savoir plus <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="service-card service-card-four">
+            <div class="service-icon icon-purple" aria-hidden="true">
+                <span>✧</span>
+            </div>
+            <h3>Solutions IA</h3>
+            <span class="coming-soon">Bientôt disponible</span>
+            <p>Explorer de nouvelles possibilités pour accompagner l'accessibilité des contenus.</p>
+            <a href="{{ path('app_ia') }}">En savoir plus <span aria-hidden="true">→</span></a>
+        </article>
+
+    </div>
+</section>
+
+  
+  {# Description #}
+
+<section class="ia-preview-section">
+
+    <div class="ia-preview-content">
+
+        <div class="ia-preview-text">
+
+            <span class="section-eyebrow">Innovation et accessibilité</span>
+
+            <h2>Des solutions concrètes pour rendre l'information accessible à tous</h2>
+
+            <p>
+                Chez Idetic FALC, grâce au Facile à Lire et à Comprendre,  nous contribuons à rendre
+                l'information plus claire et plus inclusive.
+            </p>
+
+            <p>
+                Nous accompagnons les organisations et leurs partenaires à travers
+                des formations FALC, des prestations de transcription et d'adaptation
+                de contenus réalisées par nos équipes, ainsi que l'accès en ligne
+                à un outil d'intelligence artificielle.
+            </p>
+
+            <p>
+                Nous mettons également à disposition des ressources et des outils
+                pour sensibiliser, transmettre les bonnes pratiques et faire
+                progresser l'accessibilité au quotidien.
+            </p>
+
+            <div class="ia-preview-commitment">
+                <p>
+                    <strong>Notre engagement :</strong> faire de l'accessibilité
+                    de l'information une réalité concrète, en associant expertise
+                    humaine, innovation et accompagnement.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="ia-preview-image">
+            <img
+                src="{{ asset('img/falc-intervenant.jpeg') }}"
+                alt="Intervenant du projet Idetic FALC"
+            >
+        </div>
+
+    </div>
+
+</section>
+
+    
+  {# Les référencces #}
+
+    <section class="references-section">
+
+        <div class="section-heading">
+            <span class="section-eyebrow">Ils nous font confiance</span>
+            <h2>Nos références et collaborations</h2>
+            <p>
+                Découvrez les personnes, les professionnels et les organisations
+                avec lesquels nous avons eu l'occasion de travailler.
+            </p>
+        </div>
+
+        <div class="references-placeholder">
+            <div class="reference-symbol" aria-hidden="true">✧</div>
+    
+            <p>
+<div class="references-list">
+
+    <div class="reference-item">Défenseur des droits</div>
+
+    <div class="reference-item">AMICEP</div>
+
+    <div class="reference-item">Agence française de développement</div>
+
+    <div class="reference-item">ABREJ</div>
+
+    <div class="reference-item">PEP</div>
+
+    <div class="reference-item">Conseil supérieur de l'audiovisuel</div>
+
+    <div class="reference-item">Groupe 3F</div>
+
+    <div class="reference-item">Action Logement</div>
+
+    <div class="reference-item">ADPI 07</div>
+
+    <div class="reference-item">Bouygues Telecom</div>
+
+    <div class="reference-item">Ville de Paris</div>
+
+    <div class="reference-item">Ville de Courbevoie</div>
+
+</div>
+</p>
+        </div>
+
+    </section>
+    
+
+    {# Proposition de contact #}
+    
+    <section class="contact-section">
+
+        <div class="contact-content">
+
+            <span class="section-eyebrow">Parlons de votre projet</span>
+
+            <h2>Et si nous rendions vos contenus plus accessibles ?</h2>
+
+            <p>
+                Vous souhaitez adapter vos documents, sensibiliser vos équipes
+                ou explorer de nouvelles solutions pour améliorer l'accessibilité
+                de vos contenus grâce aux formations, à la transcription ou au service IA ?
+            </p>
+
+            <a href="{{ path('app_contact') }}" class="btn btn-primary">
+                Parlons de votre projet
+            </a>
+
+        </div>
+    </section>
+
+</main>
+
+
+
+{% endblock %}

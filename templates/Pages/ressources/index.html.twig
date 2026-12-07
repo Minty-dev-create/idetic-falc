@@ -1,0 +1,123 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Ressources — Idetic FALC{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/pages/ressources.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<header class="site-header">
+    <div class="header-container">
+        <a href="{{ path('app_home') }}" class="logo">
+            <span class="logo-text">Idetic <strong>FALC</strong></span>
+        </a>
+
+        <nav class="navigation">
+            <a href="{{ path('app_home') }}">Accueil</a>
+            <a href="{{ path('app_ia') }}">Qu'est ce que le falc ?</a>
+            <a href="{{ path('app_services') }}">Nos services</a>
+            <a href="{{ path('app_ressources') }}">Ressources</a>
+            <a href="{{ path('app_contact') }}" class="nav-contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<section class="ressources-hero">
+    <h1>Ressources utiles</h1>
+</section>
+
+<section class="ressources-section">
+    <div class="ressources-grid">
+
+        <article class="ressource-card">
+            <span class="ressource-category">FALC</span>
+            <p>
+                Découvrez les règles du FALC pour créer des documents clairs,
+                simplifier les informations et faciliter leur compréhension par tous.
+            </p>
+            <a href="https://falc.unapei.org/quest-ce-que-le-falc/les-regles-du-falc/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="ressource-link">
+                Consulter le guide →
+            </a>
+        </article>
+
+        <article class="ressource-card">
+            <span class="ressource-category">Accessibilité</span>
+            <p>
+                Consultez les recommandations pour concevoir des sites internet
+                et des services numériques accessibles au plus grand nombre.
+            </p>
+            <a href="https://accessibilite.numerique.gouv.fr/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="ressource-link">
+                Découvrir les recommandations →
+            </a>
+        </article>
+
+        <article class="ressource-card">
+            <span class="ressource-category">Santé et inclusion</span>
+            <p>
+                Accédez à des fiches en FALC pour mieux comprendre les informations
+                utiles aux personnes en situation de handicap.
+            </p>
+            <a href="https://www.cnsa.fr/falc/des-fiches-en-facile-lire-et-comprendre-pour-vous-aider-vous-informer-sur-les-droits-et-les"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="ressource-link">
+                Consulter les fiches →
+            </a>
+        </article>
+
+        <article class="ressource-card">
+            <span class="ressource-category">Communication</span>
+            <p>
+                Retrouvez des conseils et des outils pour adapter vos messages
+                aux besoins des personnes en situation de handicap.
+            </p>
+            <a href="https://www.cnsa.fr/sites/default/files/2026-01/RESULT_ACT_INN_03_LA-COMMUNICATION.pdf"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="ressource-link">
+                Consulter le guide →
+            </a>
+        </article>
+
+        <article class="ressource-card">
+            <span class="ressource-category">Démarches administratives</span>
+            <p>
+                Consultez des ressources en FALC pour mieux comprendre les droits
+                et les aides destinés aux personnes en situation de handicap.
+            </p>
+            <a href="https://www.cnsa.fr/documentation-et-outils/des-articles-et-des-fiches-en-facile-lire-et-comprendre"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="ressource-link">
+                Accéder aux ressources →
+            </a>
+        </article>
+
+        <article class="ressource-card">
+            <span class="ressource-category">Culture et inclusion</span>
+            <p>
+                Explorez des ressources et des dispositifs qui facilitent l'accès
+                aux activités culturelles pour les personnes en situation de handicap.
+            </p>
+            <a href="https://www.culture.gouv.fr/thematiques/culture-et-handicap/falc-subventions"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="ressource-link">
+                Découvrir les ressources →
+            </a>
+        </article>
+
+    </div>
+</section>
+
+{% endblock %}

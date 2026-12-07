@@ -1,0 +1,137 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Politique de confidentialité | Idetic FALC{% endblock %}
+
+{% block body %}
+
+  {# Header  #}
+
+<header class="site-header">
+    <div class="header-container">
+        <a href="{{ path('app_home') }}" class="logo" aria-label="Idetic FALC — Accueil">
+            <span class="logo-text">Idetic <strong>FALC</strong></span>
+        </a>
+
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="{{ path('app_home') }}">Accueil</a>
+           <a href="{{ path('app_ia') }}">Qu'est ce que le falc ?</a>
+            <a href="{{ path('app_services') }}">Nos services</a>
+            <a href="{{ path('app_ressources') }}">Ressources</a>
+            <a href="{{ path('app_contact') }}" class="nav-contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+
+  {# Confidentialité  #}
+  
+<main class="legal-page">
+
+    <section class="legal-hero">
+        <div class="legal-container">
+            <span class="section-eyebrow">Protection des données</span>
+            <h1>Politique de confidentialité</h1>
+            <p>Cette page explique comment Idetic FALC traite les informations personnelles transmises par les visiteurs du site.</p>
+        </div>
+    </section>
+
+    <section class="legal-content">
+        <div class="legal-container">
+
+            <article class="legal-section">
+                <h2>1. Responsable du traitement</h2>
+                <p>
+                    Le responsable du traitement des données personnelles est
+                    <strong>IDETIC-SS2L</strong>, dont le siège social est situé
+                    au 68 boulevard Soult, 75012 Paris.
+                </p>
+            </article>
+
+            <article class="legal-section">
+                <h2>2. Données collectées</h2>
+                <p>Lorsque vous utilisez notre formulaire de contact, les informations suivantes peuvent être collectées :</p>
+                <ul>
+                    <li>Nom et prénom ;</li>
+                    <li>Adresse e-mail ;</li>
+                    <li>Objet de la demande ;</li>
+                    <li>Contenu du message.</li>
+                </ul>
+            </article>
+
+            <article class="legal-section">
+                <h2>3. Finalité du traitement</h2>
+                <p>
+                    Ces informations sont utilisées uniquement pour recevoir,
+                    examiner et répondre aux demandes envoyées par les visiteurs
+                    du site, notamment les demandes d'informations et de devis.
+                </p>
+            </article>
+
+            <article class="legal-section">
+                <h2>4. Destinataires des données</h2>
+                <p>
+                    Les informations transmises par le formulaire sont envoyées
+                    par courrier électronique à l'équipe d'IDETIC-SS2L.
+                    Elles ne sont pas enregistrées dans une base de données
+                    du site.
+                </p>
+            </article>
+
+            <article class="legal-section">
+                <h2>5. Durée de conservation</h2>
+                <p>
+                    Les données sont conservées uniquement pendant la durée
+                    nécessaire au traitement de la demande et au suivi des
+                    échanges, conformément aux obligations légales applicables.
+                </p>
+            </article>
+
+            <article class="legal-section">
+                <h2>6. Vos droits</h2>
+                <p>
+                    Conformément au Règlement général sur la protection des
+                    données (RGPD), vous disposez notamment de droits d'accès,
+                    de rectification, d'effacement et, selon les situations,
+                    d'opposition ou de limitation du traitement.
+                </p>
+                <p>
+                    Pour exercer vos droits, vous pouvez contacter :
+                    <a href="mailto:jeanfrancois.ferraille@gmail.com">
+                        jeanfrancois.ferraille@gmail.com
+                    </a>.
+                </p>
+                <p>
+                    Vous pouvez également introduire une réclamation auprès
+                    de la Commission nationale de l'informatique et des libertés
+                    (CNIL).
+                </p>
+            </article>
+
+            <article class="legal-section">
+                <h2>7. Sécurité des données</h2>
+                <p>
+                    IDETIC-SS2L met en œuvre des mesures adaptées afin de
+                    protéger les informations personnelles transmises via
+                    le site contre les accès non autorisés.
+                </p>
+            </article>
+
+            <article class="legal-section">
+                <h2>8. Contact</h2>
+                <p>
+                    Pour toute question relative à la protection de vos données
+                    personnelles, vous pouvez contacter Jean-François Ferraille :
+                </p>
+                <ul>
+                    <li>Téléphone : 06 86 56 10 44</li>
+                    <li>E-mail : jeanfrancois.ferraille@gmail.com</li>
+                </ul>
+            </article>
+
+        </div>
+    </section>
+
+</main>
+
+{% endblock %}

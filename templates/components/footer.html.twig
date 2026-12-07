@@ -1,0 +1,37 @@
+
+<footer class="site-footer">
+
+    <div class="footer-content">
+
+        <a href="{{ path('app_home') }}" class="logo footer-logo">
+            <span class="logo-text">Idetic <strong>FALC</strong></span>
+        </a>
+
+        <p>Pour une information plus claire et accessible à tous.</p>
+
+  {# Pages #}
+        <nav class="footer-navigation" aria-label="Navigation de pied de page">
+            <a href="{{ path('app_home') }}">Accueil</a>
+            <a href="{{ path('app_services') }}">Services</a>
+            <a href="{{ path('app_falc') }}">Le FALC</a>
+            <a href="{{ path('app_ia') }}">Comprendre le FALC</a>
+            <a href="{{ path('app_ressources') }}">Ressources</a>
+            <a href="{{ path('app_contact') }}">Contact</a>
+        </nav>
+
+  {# Légales #}
+        <div class="footer-legal">
+            <a href="{{ path('app_mentions_legales') }}">Mentions légales</a>
+            <a href="{{ path('app_confidentialite') }}">
+    Politique de confidentialité
+</a>
+         
+        </div>
+
+        <p class="footer-legal">
+            © {{ "now"|date("Y") }} Idetic FALC
+        </p>
+
+    </div>
+
+</footer>

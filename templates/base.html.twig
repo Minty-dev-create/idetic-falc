@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}Idetic FALC{% endblock %}</title>
+
+    <meta name="description" content="Idetic FALC accompagne les organisations dans l'accessibilité de leurs contenus grâce à la formation, la transcription et l'adaptation de documents.">
+
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/legal.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/chatbot.css') }}">
+
+    {% block stylesheets %}{% endblock %}
+</head>
+
+
+<body>
+
+    {% block body %}{% endblock %}
+
+    {# Footer commun à toutes les pages #}
+    {% include 'components/footer.html.twig' %}
+
+    {# Chatbot présent sur toutes les pages #}
+    {% include 'components/chatbot.html.twig' %}
+
+    {% block javascripts %}{% endblock %}
+
+    <script src="{{ asset('js/chatbot.js') }}" defer></script>
+
+</body>
+</html>

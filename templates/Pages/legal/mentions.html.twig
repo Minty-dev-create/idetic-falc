@@ -1,0 +1,117 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Mentions légales | Idetic FALC{% endblock %}
+
+{% block body %}
+
+  {# Header #}
+<header class="site-header">
+    <div class="header-container">
+        <a href="{{ path('app_home') }}" class="logo" aria-label="Idetic FALC — Accueil">
+            <span class="logo-text">Idetic <strong>FALC</strong></span>
+        </a>
+
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="{{ path('app_home') }}">Accueil</a>
+           <a href="{{ path('app_ia') }}">Qu'est ce que le falc ?</a>
+            <a href="{{ path('app_services') }}">Nos services</a>
+            <a href="{{ path('app_ressources') }}">Ressources</a>
+            <a href="{{ path('app_contact') }}" class="nav-contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+  {# Mentions légales #}
+  
+<main class="legal-page">
+
+    <section class="legal-hero">
+        <div class="legal-container">
+            <span class="section-eyebrow">Informations légales</span>
+            <h1>Mentions légales</h1>
+            <p>Retrouvez les informations relatives à l'éditeur et à l'hébergement du site Idetic FALC.</p>
+        </div>
+    </section>
+
+    <section class="legal-content">
+        <div class="legal-container">
+
+            <article class="legal-section">
+                <h2>1. Éditeur du site</h2>
+
+                <p>Le présent site est édité par :</p>
+
+                <ul>
+                    <li><strong>Dénomination sociale :</strong> IDETIC-SS2L</li>
+                    <li><strong>Forme juridique :</strong> Société à responsabilité limitée (SARL)</li>
+                    <li><strong>Siège social :</strong> 68 boulevard Soult, 75012 Paris</li>
+                    <li><strong>SIREN :</strong> 837 595 834</li>
+                    <li><strong>SIRET :</strong> 837 595 834 00016</li>
+                    <li><strong>Code APE :</strong> 6201Z</li>
+                    <li><strong>Numéro de TVA intracommunautaire :</strong> FR89837595834</li>
+                </ul>
+            </article>
+
+            <article class="legal-section">
+                <h2>2. Directeur de la publication</h2>
+
+                <p>
+                    La directrice de la publication est
+                    <strong>Marjorie Villeroy</strong>.
+                </p>
+
+            </article>
+
+            <article class="legal-section">
+                <h2>3. Hébergement du site</h2>
+
+                <p>Le site est hébergé par :</p>
+
+                <ul>
+                    <li><strong>Société :</strong> Contabo GmbH</li>
+                    <li><strong>Adresse :</strong> Welfenstrasse 22, 81541 Munich, Allemagne</li>
+                    <li><strong>Site internet :</strong>
+                        <a href="https://contabo.com/" target="_blank" rel="noopener noreferrer">https://contabo.com/</a>
+                    </li>
+                </ul>
+            </article>
+
+            <article class="legal-section">
+                <h2>4. Propriété intellectuelle</h2>
+
+                <p>
+                    Les contenus présents sur ce site, notamment les textes,
+                    éléments graphiques, images, logos et éléments visuels,
+                    sont protégés par les dispositions relatives à la propriété
+                    intellectuelle.
+                </p>
+
+                <p>
+                    Toute reproduction ou utilisation sans autorisation préalable
+                    peut être interdite, sauf dispositions légales contraires.
+                </p>
+            </article>
+
+            <article class="legal-section">
+                <h2>5. Contact</h2>
+
+                <p>Pour toute question concernant le site, vous pouvez contacter :</p>
+
+                <ul>
+                    <li><strong>Contact :</strong> Jean-François Ferraille</li>
+                    <li><strong>Téléphone :</strong> 06 86 56 10 44</li>
+                    <li><strong>E-mail :</strong>
+                        <a href="mailto:jeanfrancois.ferraille@gmail.com">
+                            jeanfrancois.ferraille@gmail.com
+                        </a>
+                    </li>
+                </ul>
+            </article>
+
+        </div>
+    </section>
+
+</main>
+
+{% endblock %}

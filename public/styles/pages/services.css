@@ -1,0 +1,50 @@
+.services-page {
+    padding: 75px 5%;
+    background: #fafcff;
+}
+
+.services-presentation {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.services-text h1 {
+    color: #29283b;
+    font-size: 40px;
+    margin: 15px 0 25px;
+}
+
+.services-text p {
+    color: #626477;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+.services-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.services-image img {
+    width: 75%;
+    max-width: 350px;
+    height: auto;
+    object-fit: contain;
+}
+/*Responsive*/
+
+@media (max-width: 800px) {
+    .services-presentation {
+        grid-template-columns: 1fr;
+    }
+
+    .services-image img {
+        max-width: 350px;
+    }
+}

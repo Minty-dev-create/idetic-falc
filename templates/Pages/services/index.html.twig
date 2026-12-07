@@ -1,0 +1,78 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Nos services — Idetic FALC{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/pages/services.css') }}">
+    
+{% endblock %}
+
+{% block body %}
+
+  {# Header #}
+
+<header class="site-header">
+    <div class="header-container">
+
+        <a href="{{ path('app_home') }}" class="logo">
+            <span class="logo-text">Idetic <strong>FALC</strong></span>
+        </a>
+
+        <nav class="navigation">
+            <a href="{{ path('app_home') }}">Accueil</a>
+            <a href="{{ path('app_ia') }}">Qu'est-ce que le FALC ?</a>
+            <a href="{{ path('app_services') }}">Nos services</a>
+            <a href="{{ path('app_ressources') }}">Ressources</a>
+            <a href="{{ path('app_contact') }}" class="nav-contact">Contact</a>
+        </nav>
+
+    </div>
+</header>
+
+  {# Les services  #}
+  
+<main class="services-page">
+
+    <section class="services-content">
+
+        <span class="section-eyebrow">Nos accompagnements</span>
+
+        <h1>Nos services</h1>
+
+        <p>
+            Idetic FALC accompagne les entreprises, les associations et les
+            organismes publics dans leurs démarches d'accessibilité de
+            l'information. Notre objectif est de rendre les contenus plus
+            clairs, compréhensibles et accessibles à tous, en tenant compte
+            des besoins des personnes qui rencontrent des difficultés de
+            lecture ou de compréhension.
+
+            <br><br>
+
+            Nous proposons plusieurs types d'accompagnement, notamment des
+            formations au Facile à Lire et à Comprendre (FALC), destinées aux
+            professionnels souhaitant apprendre à concevoir des documents
+            accessibles et à appliquer les principes de simplification de
+            l'information. Nous réalisons également des prestations de
+            transcription afin de faciliter l'accès aux contenus et d'en
+            améliorer la lisibilité. Enfin, nous intervenons dans l'adaptation
+            de documents pour proposer des supports mieux structurés, plus
+            faciles à consulter et adaptés à leurs destinataires.
+
+            <br><br>
+
+            À travers ces différentes prestations, Idetic FALC souhaite
+            contribuer à une meilleure accessibilité de l'information et
+            accompagner les organisations dans la mise en place de pratiques
+            plus inclusives.
+        </p>
+
+    </section>
+
+</main>
+
+
+
+{% endblock %}

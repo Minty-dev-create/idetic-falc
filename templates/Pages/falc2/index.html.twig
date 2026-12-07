@@ -1,0 +1,201 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Le FALC : Facile à Lire et à Comprendre — Idetic FALC{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/pages/ia.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<header class="site-header">
+    <div class="header-container">
+        <a href="{{ path('app_home') }}" class="logo">
+            <span class="logo-text">Idetic <strong>FALC</strong></span>
+        </a>
+
+        <nav class="navigation">
+        <a href="{{ path('app_home') }}">Accueil</a>
+           <a href="{{ path('app_ia') }}">Qu'est ce que le falc ?</a>
+            <a href="{{ path('app_services') }}">Nos services</a>
+            <a href="{{ path('app_ressources') }}">Ressources</a>
+            <a href="{{ path('app_contact') }}" class="nav-contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    {# Présentation falc #}
+
+    <section class="page-hero">
+        <span class="section-eyebrow">Accessibilité de l'information</span>
+
+        <h1>Le Facile à Lire et à Comprendre</h1>
+
+        <p>
+            Rendre les informations plus simples, et accessible au plus grand nombre.
+        </p>
+    </section>
+
+
+    {# Définition #}
+
+    <section class="ia-introduction">
+        <div class="ia-content">
+
+            <h2>Qu'est-ce que le FALC ?</h2>
+
+            <p>
+                Le Facile à Lire et à Comprendre, appelé FALC,
+                est une méthode qui permet de rendre les informations
+                plus faciles à lire et à comprendre.
+            </p>
+
+            <p>
+                Elle repose sur des règles précises concernant
+                les mots utilisés, les phrases, la présentation
+                des textes et les illustrations.
+            </p>
+
+            <p>
+                Le FALC permet  aux personnes qui ont
+                des difficultés de lecture ou de compréhension
+                de mieux accéder à l'information.
+            </p>
+
+        </div>
+    </section>
+
+
+    {# Objectifs #}
+
+    <section class="ia-features">
+
+        <div class="section-heading">
+            <span class="section-eyebrow">Les principes essentiels</span>
+
+            <h2>Comment rendre une information plus accessible ?</h2>
+        </div>
+
+        <div class="ia-grid">
+
+            <article class="ia-card">
+                <span class="ia-number">01</span>
+
+                <h3>Utiliser des mots simples</h3>
+
+                <p>
+                    Choisir des mots courants et faciles à comprendre.
+                    Expliquer les mots difficiles lorsqu'ils sont nécessaires.
+                </p>
+            </article>
+
+            <article class="ia-card">
+                <span class="ia-number">02</span>
+
+                <h3>Faire des phrases courtes</h3>
+
+                <p>
+                    Présenter une idée à la fois.
+                    Utiliser des phrases directes et faciles à suivre.
+                </p>
+            </article>
+
+            <article class="ia-card">
+                <span class="ia-number">03</span>
+
+                <h3>Organiser les informations</h3>
+
+                <p>
+                    Structurer les textes avec des titres,
+                    des paragraphes et une présentation claire.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+
+    {# public concerné #}
+    <section class="ia-validation">
+
+        <div class="ia-content">
+
+            <h2>À qui s'adresse le FALC ?</h2>
+
+            <p>
+                Le FALC s'adresse notamment aux personnes
+                qui rencontrent des difficultés pour lire,
+                comprendre ou utiliser certaines informations.
+            </p>
+
+            <p>
+                Cela peut concerner des personnes en situation
+                de handicap intellectuel, des personnes ayant
+                des difficultés avec la lecture ou encore
+                des personnes qui maîtrisent peu la langue française.
+            </p>
+
+            <p>
+                Le FALC peut aussi être utile à toute personne
+                qui souhaite accéder à une information plus claire.
+            </p>
+
+        </div>
+    </section>
+
+
+
+    <section class="ia-introduction">
+
+        <div class="ia-content">
+
+            <h2>La participation des personnes concernées</h2>
+
+            <p>
+                Le FALC ne consiste pas seulement à simplifier
+                un texte.
+            </p>
+
+            <p>
+                Les personnes concernées doivent participer
+                à la vérification des documents.
+                Elles peuvent dire si les informations sont
+                faciles à lire et à comprendre.
+            </p>
+
+            <p>
+                Cette étape est essentielle pour vérifier
+                que le document répond réellement aux besoins
+                de ses lecteurs.
+            </p>
+
+        </div>
+    </section>
+
+
+    {# proposition contact #}
+    <section class="service-cta">
+
+        <h2>Vous souhaitez rendre vos documents plus accessibles ?</h2>
+
+        <p>
+            Découvrez nos services et échangez avec notre équipe
+            autour de vos projets FALC.
+        </p>
+
+        <a href="{{ path('app_contact') }}" class="btn btn-primary">
+            Nous contacter
+        </a>
+
+    </section>
+
+</main>
+
+
+
+
+{% endblock %}
