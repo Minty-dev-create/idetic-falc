@@ -11,7 +11,7 @@ COPY . .
 ENV APP_ENV=prod
 ENV APP_DEBUG=0
 
-RUN composer install \
+RUN composer install -vvv \
     --no-dev \
     --no-interaction \
     --prefer-dist \
