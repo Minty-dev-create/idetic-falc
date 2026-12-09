@@ -1,6 +1,9 @@
 
 FROM dunglas/frankenphp:1-php8.4-bookworm
-
+RUN setcap -r /usr/local/bin/frankenphp \
+    && chmod 755 /usr/local/bin/frankenphp \
+    && ls -l /usr/local/bin/frankenphp \
+    && getcap /usr/local/bin/frankenphp
 WORKDIR /app
 
 # Installer les extensions PHP utiles à Symfony
