@@ -12,19 +12,20 @@
 
 <header class="site-header">
     <div class="header-container">
-        <a href="{{ path('app_home') }}" class="logo">
+        <a href="{{ path('app_home') }}" class="logo" aria-label="Idetic FALC — Accueil">
             <span class="logo-text">Idetic <strong>FALC</strong></span>
         </a>
 
-        <nav class="navigation">
-        <a href="{{ path('app_home') }}">Accueil</a>
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="{{ path('app_home') }}">Accueil</a>
            <a href="{{ path('app_ia') }}">Qu'est ce que le falc ?</a>
             <a href="{{ path('app_services') }}">Nos services</a>
             <a href="{{ path('app_ressources') }}">Ressources</a>
-            <a href="{{ path('app_contact') }}" class="nav-contact">Contact</a>
+          {# <a href="{{ path('app_contact') }}" class="nav-contact">Contact</a> #}
         </nav>
     </div>
 </header>
+
 
 <main>
 
