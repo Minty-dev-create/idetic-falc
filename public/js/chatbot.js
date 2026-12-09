@@ -12,11 +12,11 @@
 
   // Coordonnées de Jean-François Ferraille
   var CONTACT = {
-    phone: '',   // ex. '+33 1 23 45 67 89'
-    email: ''    // ex. 'contact@exemple.fr'
+    phone: '',
+    email: ''
   };
 
-  // Liste des références
+  // Liste des références d'Idetic FALC
   var PARTNERS = [
     'Défenseur des droits',
     'AMICEP',
@@ -33,8 +33,8 @@
   ];
 
   var WELCOME = 'Bonjour et bienvenue chez Idetic FALC. Je suis votre assistant virtuel. ' +
-                'Je peux vous renseigner sur nos formations, nos prestations et nos services. ' +
-                'Que souhaitez-vous savoir ?';
+    'Je peux vous renseigner sur nos formations, nos prestations et nos services. ' +
+    'Que souhaitez-vous savoir ?';
 
   // Questions et réponses
 
@@ -118,10 +118,9 @@
           label: 'Quelles sont vos références ?',
           answer: {
             paragraphs: [
-              'Idetic FALC a travaillé avec différentes organisations publiques et privées. Voici quelques-unes de ses références :'
+              'Voici quelques-unes des références et collaborations d’Idetic FALC :'
             ],
-            list: PARTNERS,
-            emptyText: 'La liste des références sera bientôt disponible.'
+            list: PARTNERS
           }
         },
         {
@@ -178,18 +177,28 @@
   var closeBtn = root.querySelector('[data-idf="close"]');
 
   var started = false;
+
   var reduceMotion = window.matchMedia &&
-                     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   var TYPING_DELAY = reduceMotion ? 0 : 450;
+
   var currentChoices = null;
   var pending = null;
 
-  // Rendu
+  // Rendu des éléments
 
   function el(tag, className, text) {
     var node = document.createElement(tag);
-    if (className) { node.className = className; }
-    if (text) { node.textContent = text; }
+
+    if (className) {
+      node.className = className;
+    }
+
+    if (text) {
+      node.textContent = text;
+    }
+
     return node;
   }
 
@@ -199,8 +208,10 @@
 
   function addUserMessage(text) {
     var row = el('div', 'idf-msg idf-msg--user');
+
     row.appendChild(el('div', 'idf-bubble', text));
     log.appendChild(row);
+
     scrollToBottom();
   }
 
@@ -214,9 +225,11 @@
     if (content.list) {
       if (content.list.length) {
         var ul = el('ul');
+
         content.list.forEach(function (item) {
           ul.appendChild(el('li', '', item));
         });
+
         bubble.appendChild(ul);
       } else if (content.emptyText) {
         bubble.appendChild(el('p', '', content.emptyText));
@@ -229,7 +242,9 @@
       if (CONTACT.phone) {
         var liP = el('li', '', 'Téléphone : ');
         var a1 = el('a', '', CONTACT.phone);
+
         a1.href = 'tel:' + CONTACT.phone.replace(/[^\d+]/g, '');
+
         liP.appendChild(a1);
         details.appendChild(liP);
       }
@@ -237,7 +252,9 @@
       if (CONTACT.email) {
         var liE = el('li', '', 'E-mail : ');
         var a2 = el('a', '', CONTACT.email);
+
         a2.href = 'mailto:' + CONTACT.email;
+
         liE.appendChild(a2);
         details.appendChild(liE);
       }
@@ -246,7 +263,12 @@
     }
 
     if (content.contactLink) {
-      var link = el('a', 'idf-linkbtn', 'Ouvrir le formulaire de contact');
+      var link = el(
+        'a',
+        'idf-linkbtn',
+        'Ouvrir le formulaire de contact'
+      );
+
       link.href = CONTACT_URL;
       bubble.appendChild(link);
     }
@@ -254,7 +276,7 @@
     return bubble;
   }
 
-  // Affiche un message de l'assistant après un court « écrit… »
+  // Affiche un message après un court délai de saisie
 
   function addBotMessage(content, done) {
     var row = el('div', 'idf-msg idf-msg--bot');
@@ -262,20 +284,30 @@
     var typing = el('span', 'idf-typing');
 
     typing.setAttribute('aria-hidden', 'true');
+
     typing.appendChild(el('span'));
     typing.appendChild(el('span'));
     typing.appendChild(el('span'));
 
     typingBubble.appendChild(typing);
     row.appendChild(typingBubble);
+
     log.appendChild(row);
     scrollToBottom();
 
     pending = window.setTimeout(function () {
       pending = null;
-      row.replaceChild(buildBotBubble(content), typingBubble);
+
+      row.replaceChild(
+        buildBotBubble(content),
+        typingBubble
+      );
+
       scrollToBottom();
-      if (done) { done(); }
+
+      if (done) {
+        done();
+      }
     }, TYPING_DELAY);
   }
 
@@ -283,15 +315,17 @@
     if (currentChoices && currentChoices.parentNode) {
       currentChoices.parentNode.removeChild(currentChoices);
     }
+
     currentChoices = null;
   }
 
-  // choices : [{ label, onSelect, ghost }]
+  // Affichage des boutons de choix
 
   function showChoices(choices, groupLabel) {
     clearChoices();
 
     var group = el('div', 'idf-choices');
+
     group.setAttribute('role', 'group');
     group.setAttribute('aria-label', groupLabel);
 
@@ -315,9 +349,11 @@
 
     log.appendChild(group);
     currentChoices = group;
+
     scrollToBottom();
 
     var first = group.querySelector('button');
+
     if (first) {
       first.focus({ preventScroll: true });
     }
@@ -341,37 +377,48 @@
     };
 
     if (intro) {
-      addBotMessage({ paragraphs: [intro] }, go);
+      addBotMessage(
+        { paragraphs: [intro] },
+        go
+      );
     } else {
       go();
     }
   }
 
   function showQuestions(cat, skipLabel) {
-    addBotMessage({
-      paragraphs: [
-        'Voici les questions sur « ' + cat.label.toLowerCase() + ' ». Laquelle vous intéresse ?'
-      ]
-    }, function () {
-      var choices = cat.questions.map(function (q) {
-        return {
-          label: q.label,
+    addBotMessage(
+      {
+        paragraphs: [
+          'Voici les questions sur « ' +
+          cat.label.toLowerCase() +
+          ' ». Laquelle vous intéresse ?'
+        ]
+      },
+      function () {
+        var choices = cat.questions.map(function (q) {
+          return {
+            label: q.label,
+            onSelect: function () {
+              showAnswer(cat, q);
+            }
+          };
+        });
+
+        choices.push({
+          label: 'Retour aux catégories',
+          ghost: true,
           onSelect: function () {
-            showAnswer(cat, q);
+            showCategories('Bien sûr. Choisissez une catégorie.');
           }
-        };
-      });
+        });
 
-      choices.push({
-        label: 'Retour aux catégories',
-        ghost: true,
-        onSelect: function () {
-          showCategories('Bien sûr. Choisissez une catégorie.');
-        }
-      });
-
-      showChoices(choices, 'Questions : ' + cat.label);
-    });
+        showChoices(
+          choices,
+          'Questions : ' + cat.label
+        );
+      }
+    );
   }
 
   function showAnswer(cat, question) {
@@ -397,7 +444,10 @@
         }
       });
 
-      showChoices(others, 'Autres questions : ' + cat.label);
+      showChoices(
+        others,
+        'Autres questions : ' + cat.label
+      );
     });
   }
 
@@ -410,35 +460,50 @@
     clearChoices();
     log.textContent = '';
 
-    addBotMessage({ paragraphs: [WELCOME] }, function () {
-      showCategories();
-    });
+    addBotMessage(
+      { paragraphs: [WELCOME] },
+      function () {
+        showCategories();
+      }
+    );
   }
 
   // Ouverture et fermeture du chatbot
 
   function openChat() {
     panel.hidden = false;
+
     root.classList.add('is-open');
 
     launcher.setAttribute('aria-expanded', 'true');
-    launcher.setAttribute('aria-label', 'Fermer l’assistant Idetic FALC');
+
+    launcher.setAttribute(
+      'aria-label',
+      'Fermer l’assistant Idetic FALC'
+    );
 
     if (!started) {
       started = true;
       resetConversation();
     } else {
-      var first = currentChoices && currentChoices.querySelector('button');
+      var first = currentChoices &&
+        currentChoices.querySelector('button');
+
       (first || closeBtn).focus();
     }
   }
 
   function closeChat() {
     panel.hidden = true;
+
     root.classList.remove('is-open');
 
     launcher.setAttribute('aria-expanded', 'false');
-    launcher.setAttribute('aria-label', 'Ouvrir l’assistant Idetic FALC');
+
+    launcher.setAttribute(
+      'aria-label',
+      'Ouvrir l’assistant Idetic FALC'
+    );
 
     launcher.focus();
   }
@@ -455,13 +520,18 @@
 
   homeBtn.addEventListener('click', function () {
     clearChoices();
-    showCategories('Retour au menu principal. Que souhaitez-vous savoir ?');
+
+    showCategories(
+      'Retour au menu principal. Que souhaitez-vous savoir ?'
+    );
   });
 
   // Échap ferme la fenêtre ; Tab reste dans la fenêtre
 
   root.addEventListener('keydown', function (e) {
-    if (panel.hidden) { return; }
+    if (panel.hidden) {
+      return;
+    }
 
     if (e.key === 'Escape') {
       e.stopPropagation();
@@ -471,7 +541,10 @@
 
     if (e.key === 'Tab') {
       var focusable = panel.querySelectorAll('button, a[href]');
-      if (!focusable.length) { return; }
+
+      if (!focusable.length) {
+        return;
+      }
 
       var first = focusable[0];
       var last = focusable[focusable.length - 1];
