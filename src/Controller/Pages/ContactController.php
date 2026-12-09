@@ -71,7 +71,7 @@ class ContactController extends AbstractController
         // Création de l'e-mail
         $emailToSend = (new Email())
             ->from($sender)
-            ->to('jeanfrancois.ferraille@gmail.com')
+            ->to('adressinscription@hotmail.fr')
             ->replyTo($email)
             ->subject('Formulaire de contact : ' . $subject)
             ->text(
