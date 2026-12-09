@@ -11,6 +11,6 @@ final class FalcController extends AbstractController
     #[Route('/falc', name: 'app_falc')]
     public function index(): Response
     {
-        return $this->render('Pages/falc/index.html.twig');
+      return $this->render('Pages/falc2/index.html.twig');
     }
 }
