@@ -4,7 +4,7 @@ FROM dunglas/frankenphp:1-php8.4-bookworm
 WORKDIR /app
 
 # Installer les extensions PHP utiles à Symfony
-RUN install-php-extensions intl opcache
+RUN install-php-extensions intl opcache zip
 
 # Installer Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
