@@ -1,0 +1,235 @@
+
+/* =========================================
+   PAGE CONTACT - IDETIC FALC
+   ========================================= */
+
+.contact-page {
+    min-height: 75vh;
+    padding: 85px 20px;
+    background: linear-gradient(135deg, #f7fbff, #eaf3ff);
+}
+
+.contact-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 55px;
+    align-items: start;
+}
+
+/* Présentation */
+
+.contact-intro {
+    padding-top: 25px;
+}
+
+.contact-eyebrow {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: #3978c6;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.contact-intro h1 {
+    margin-bottom: 22px;
+    color: #172f4a;
+    font-size: clamp(32px, 4vw, 45px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+}
+
+.contact-intro p {
+    margin-bottom: 18px;
+    color: #40546b;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.contact-info {
+    margin-top: 35px;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e3edf7;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(35, 73, 115, 0.08);
+}
+
+.contact-info h2 {
+    margin-bottom: 12px;
+    color: #285d9e;
+    font-size: 19px;
+}
+
+.contact-info p {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+/* Formulaire */
+
+.contact-form-card {
+    padding: 40px;
+    background: #ffffff;
+    border: 1px solid #e3edf7;
+    border-radius: 20px;
+    box-shadow: 0 15px 45px rgba(35, 73, 115, 0.10);
+}
+
+.contact-form-card h2 {
+    margin-bottom: 10px;
+    color: #172f4a;
+    font-size: 25px;
+}
+
+.contact-form-description {
+    margin-bottom: 28px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.contact-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.contact-form label {
+    color: #243b53;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px 16px;
+    color: #243b53;
+    background: #f9fbfe;
+    border: 1px solid #dce7f3;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.contact-form input {
+    min-height: 48px;
+}
+
+.contact-form textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #6aa9e8;
+    box-shadow: 0 0 0 3px rgba(106, 169, 232, 0.15);
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #9aaabd;
+}
+
+.contact-form button {
+    min-height: 50px;
+    padding: 13px 22px;
+    color: #ffffff;
+    background: linear-gradient(110deg, #3978c6, #72a8e2);
+    border: none;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.contact-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(57, 120, 198, 0.25);
+}
+
+/* Messages Symfony */
+
+.contact-alert {
+    margin-bottom: 22px;
+    padding: 15px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.contact-alert-success {
+    color: #17613a;
+    background: #e9f8ef;
+    border: 1px solid #b9e8ca;
+}
+
+.contact-alert-error {
+    color: #a12c36;
+    background: #fff0f0;
+    border: 1px solid #f2c5c5;
+}
+
+/* Accessibilité */
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible,
+.contact-form button:focus-visible {
+    outline: 3px solid #8bbce8;
+    outline-offset: 3px;
+}
+
+/* Honeypot anti-robot : à masquer visuellement */
+
+.contact-form .honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .contact-intro {
+        text-align: center;
+    }
+
+    .contact-info {
+        text-align: left;
+    }
+}
+
+@media (max-width: 600px) {
+    .contact-page {
+        padding: 55px 16px;
+    }
+
+    .contact-form-card {
+        padding: 25px 20px;
+    }
+
+    .contact-intro h1 {
+        font-size: 32px;
+    }
+}
