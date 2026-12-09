@@ -16,4 +16,9 @@ class Kernel extends BaseKernel
     {
         return ['prod', 'dev', 'test'];
     }
+
+    public function getCacheDir(): string
+    {
+        return '/app/.cache/'.$this->environment;
+    }
 }
