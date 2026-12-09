@@ -1,5 +1,7 @@
+
 <?php
-namespace App\Pages\Controller;
+
+namespace App\Controller\Pages;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -11,5 +13,11 @@ class LegalController extends AbstractController
     public function mentionsLegales(): Response
     {
         return $this->render('Pages/legal/mentions.html.twig');
+    }
+
+    #[Route('/politique-confidentialite', name: 'app_confidentialite')]
+    public function confidentialite(): Response
+    {
+        return $this->render('Pages/legal/confidentialite.html.twig');
     }
 }
