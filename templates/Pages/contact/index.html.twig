@@ -3,11 +3,20 @@
 
 {% block title %}Contact - FALC{% endblock %}
 
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/contact.css') }}">
+{% endblock %}
+
 {% block body %}
 <main class="contact-page">
 
-    <section class="contact-section">
-        <div class="contact-container">
+    <div class="contact-container">
+
+        {# Présentation #}
+        <section class="contact-intro">
+
+            <span class="contact-eyebrow">Restons en contact</span>
 
             <h1>Contactez-nous</h1>
 
@@ -16,19 +25,44 @@
                 N'hésitez pas à nous contacter.
             </p>
 
+            <div class="contact-info">
+                <h2>Nous sommes à votre écoute</h2>
+                <p>
+                    Notre équipe vous accompagne dans vos projets
+                    de formation, de transcription et d'adaptation
+                    de documents en Facile à Lire et à Comprendre.
+                </p>
+            </div>
+
+        </section>
+
+        {# Formulaire #}
+        <section class="contact-form-card">
+
+            <h2>Envoyez-nous un message</h2>
+
+            <p class="contact-form-description">
+                Remplissez le formulaire ci-dessous pour nous écrire.
+            </p>
+
+            {# Messages de confirmation et d'erreur #}
             {% for message in app.flashes('success') %}
-                <div class="alert alert-success">
+                <div class="contact-alert contact-alert-success">
                     {{ message }}
                 </div>
             {% endfor %}
 
             {% for message in app.flashes('error') %}
-                <div class="alert alert-danger">
+                <div class="contact-alert contact-alert-error">
                     {{ message }}
                 </div>
             {% endfor %}
 
-            <form method="POST" action="{{ path('app_contact') }}">
+            <form
+                method="POST"
+                action="{{ path('app_contact') }}"
+                class="contact-form"
+            >
 
                 <input
                     type="hidden"
@@ -36,10 +70,16 @@
                     value="{{ csrf_token('contact_form') }}"
                 >
 
-                {# Champ invisible destiné à détecter les robots #}
-                <div style="display:none;">
+                {# Champ invisible anti-robot #}
+                <div class="honeypot" aria-hidden="true">
                     <label for="website">Ne pas remplir ce champ</label>
-                    <input type="text" name="website" id="website" tabindex="-1" autocomplete="off">
+                    <input
+                        type="text"
+                        name="website"
+                        id="website"
+                        tabindex="-1"
+                        autocomplete="off"
+                    >
                 </div>
 
                 <div class="form-group">
@@ -48,6 +88,7 @@
                         type="text"
                         id="name"
                         name="name"
+                        placeholder="Votre nom et prénom"
                         required
                         maxlength="100"
                         autocomplete="name"
@@ -60,6 +101,7 @@
                         type="email"
                         id="email"
                         name="email"
+                        placeholder="exemple@email.com"
                         required
                         maxlength="180"
                         autocomplete="email"
@@ -72,6 +114,7 @@
                         type="text"
                         id="subject"
                         name="subject"
+                        placeholder="Objet de votre demande"
                         required
                         maxlength="150"
                     >
@@ -83,6 +126,7 @@
                         id="message"
                         name="message"
                         rows="6"
+                        placeholder="Écrivez votre message ici..."
                         required
                         maxlength="5000"
                     ></textarea>
@@ -94,8 +138,9 @@
 
             </form>
 
-        </div>
-    </section>
+        </section>
+
+    </div>
 
 </main>
 {% endblock %}
